@@ -1,0 +1,674 @@
+
+### 11:46:35  ./termo_sec 1024 512 0 1 /tmp/ref0.bin
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.078833685 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.078833685 s
+Campo guardado en /tmp/ref0.bin
+
+### 11:46:35  ./termo_sec 1024 512 0 1
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.087864165 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.087864165 s
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/ref0.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:35 OMP_NUM_THREADS=1 ./termo_omp 1024 512 0 1 /tmp/omp1.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.087629466 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.087629466 s
+Campo guardado en /tmp/omp1.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/omp1.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:35 OMP_NUM_THREADS=4 ./termo_omp 1024 512 0 1 /tmp/omp4.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=0 Hilos=4 Repeticiones=1
+Rep=1 Tiempo=0.030119690 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.030119690 s
+Campo guardado en /tmp/omp4.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/omp4.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:36 OMP_NUM_THREADS=8 ./termo_omp 1024 512 0 1 /tmp/omp8.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=0 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=0.023327319 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.023327319 s
+Campo guardado en /tmp/omp8.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/omp8.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:36  mpirun --oversubscribe --bind-to none -np 1 ./termo_mpi 1024 512 0 1 0 /tmp/mpi1.bin
+Rep=1 Tiempo=0.079896497 Comm_media=0.000052108 Comm_max=0.000052108 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO P=1 Hilos=1 N=1024 Pasos=512 Modo=0 Solapa=0 Tmin=0.079896497 Comm=0.000052108 CommMax=0.000052108 Frac=0.0007 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi1.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/mpi1.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:36  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 0 1 0 /tmp/mpi4.bin
+Rep=1 Tiempo=0.030961591 Comm_media=0.007447062 Comm_max=0.008680584 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=0 Solapa=0 Tmin=0.030961591 Comm=0.007447062 CommMax=0.008680584 Frac=0.2405 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi4.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/mpi4.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:36  mpirun --oversubscribe --bind-to none -np 8 ./termo_mpi 1024 512 0 1 0 /tmp/mpi8.bin
+Rep=1 Tiempo=0.029954261 Comm_media=0.015444849 Comm_max=0.018187791 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO P=8 Hilos=1 N=1024 Pasos=512 Modo=0 Solapa=0 Tmin=0.029954261 Comm=0.015444849 CommMax=0.018187791 Frac=0.5156 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi8.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/mpi8.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:37  mpirun --oversubscribe --bind-to none -np 8 ./termo_mpi 1024 512 0 1 1 /tmp/mpis.bin
+Rep=1 Tiempo=0.026618652 Comm_media=0.015567906 Comm_max=0.019145791 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO P=8 Hilos=1 N=1024 Pasos=512 Modo=0 Solapa=1 Tmin=0.026618652 Comm=0.015567906 CommMax=0.019145791 Frac=0.5848 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpis.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/mpis.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:37  ./termo_cuda 1024 512 0 1 32 8 /tmp/gpu.bin
+Rep=1 Subida_ms=0.5908 Calculo_ms=8.8074 Bajada_ms=1.2600 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=0 Bloque=32x8 Exp=__expf Subida=0.000591 Calculo=0.008807 Bajada=0.001260 Total=0.010658 FracTransf=0.1737 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/gpu.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/gpu.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:38  ./termo_cuda_precisa 1024 512 0 1 32 8 /tmp/gpup.bin
+Rep=1 Subida_ms=0.5006 Calculo_ms=7.3677 Bajada_ms=1.1213 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=0 Bloque=32x8 Exp=expf Subida=0.000501 Calculo=0.007368 Bajada=0.001121 Total=0.008990 FracTransf=0.1804 Suma=22045035.266252518 Norma2=22670.970727684158 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/gpup.bin
+
+### ./termo_sec comparar 1024 /tmp/ref0.bin float /tmp/gpup.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:38  ./termo_sec 1024 512 1 1 /tmp/ref1.bin
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=4.647989434 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 4.647989434 s
+Campo guardado en /tmp/ref1.bin
+
+### 11:46:43  ./termo_sec 1024 512 1 1
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=4.640192470 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 4.640192470 s
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/ref1.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:47 OMP_NUM_THREADS=1 ./termo_omp 1024 512 1 1 /tmp/omp1.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=4.681091278 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 4.681091278 s
+Campo guardado en /tmp/omp1.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/omp1.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:52 OMP_NUM_THREADS=4 ./termo_omp 1024 512 1 1 /tmp/omp4.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=4 Repeticiones=1
+Rep=1 Tiempo=1.309452280 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.309452280 s
+Campo guardado en /tmp/omp4.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/omp4.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:53 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1 /tmp/omp8.bin
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.281160972 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.281160972 s
+Campo guardado en /tmp/omp8.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/omp8.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:46:55  mpirun --oversubscribe --bind-to none -np 1 ./termo_mpi 1024 512 1 1 0 /tmp/mpi1.bin
+Rep=1 Tiempo=4.687796972 Comm_media=0.000242899 Comm_max=0.000242899 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=1 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=4.687796972 Comm=0.000242899 CommMax=0.000242899 Frac=0.0001 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi1.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/mpi1.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:00  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0 /tmp/mpi4.bin
+Rep=1 Tiempo=1.322772063 Comm_media=0.047542731 Comm_max=0.057264033 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.322772063 Comm=0.047542731 CommMax=0.057264033 Frac=0.0359 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi4.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/mpi4.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:01  mpirun --oversubscribe --bind-to none -np 8 ./termo_mpi 1024 512 1 1 0 /tmp/mpi8.bin
+Rep=1 Tiempo=1.309154219 Comm_media=0.488202101 Comm_max=0.531222204 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=8 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.309154219 Comm=0.488202101 CommMax=0.531222204 Frac=0.3729 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpi8.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/mpi8.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:03  mpirun --oversubscribe --bind-to none -np 8 ./termo_mpi 1024 512 1 1 1 /tmp/mpis.bin
+Rep=1 Tiempo=1.164218078 Comm_media=0.329179457 Comm_max=0.348740378 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=8 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=1 Tmin=1.164218078 Comm=0.329179457 CommMax=0.348740378 Frac=0.2827 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/mpis.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/mpis.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:05  ./termo_cuda 1024 512 1 1 32 8 /tmp/gpu.bin
+Rep=1 Subida_ms=0.5130 Calculo_ms=9.7106 Bajada_ms=1.1845 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000513 Calculo=0.009711 Bajada=0.001185 Total=0.011408 FracTransf=0.1488 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/gpu.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/gpu.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 1.928219461e-08
+Error relativo norma2: 2.988604121e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 3.814697266e-05
+Casillas distintas: 72091 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:05  ./termo_cuda_precisa 1024 512 1 1 32 8 /tmp/gpup.bin
+Rep=1 Subida_ms=0.5212 Calculo_ms=11.0182 Bajada_ms=1.2007 Suma=21914108.319339752 Norma2=22370.891855563725 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=expf Subida=0.000521 Calculo=0.011018 Bajada=0.001201 Total=0.012740 FracTransf=0.1352 Suma=21914108.319339752 Norma2=22370.891855563725 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/gpup.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/gpup.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 1.772387570e-08
+Error relativo norma2: 1.507926732e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 3.814697266e-05
+Casillas distintas: 73175 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:05  ./termo_sec_d 1024 512 0 1 /tmp/refd0.bin
+Precision: double
+Version: secuencial
+
+N=1024 Pasos=512 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.185892604 Suma=22045036.251022495 Norma2=22670.971914515885 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.185892604 s
+Campo guardado en /tmp/refd0.bin
+
+### ./termo_sec comparar 1024 /tmp/refd0.bin double /tmp/ref0.bin float 1e-09 1e-09
+Precision: float
+Version: secuencial
+Error relativo suma: 4.467082596e-08
+Error relativo norma2: 5.235027997e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 4.950328968e-05
+Casillas distintas: 132808 de 1048576
+TolCampo=1e-09 TolFirma=1e-09
+Verificacion: FALLO
+
+### ./termo_sec comparar 1024 /tmp/refd0.bin double /tmp/ref0.bin float 0.001 1e-05
+Precision: float
+Version: secuencial
+Error relativo suma: 4.467082596e-08
+Error relativo norma2: 5.235027997e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 4.950328968e-05
+Casillas distintas: 132808 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:06  ./termo_sec_d 1024 512 1 1 /tmp/refd1.bin
+Precision: double
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=7.729101430 Suma=21914109.566320285 Norma2=22370.892768463618 Maxabs=100 Verificacion=OK
+Tiempo minimo: 7.729101430 s
+Campo guardado en /tmp/refd1.bin
+
+### ./termo_sec comparar 1024 /tmp/refd1.bin double /tmp/ref1.bin float 1e-09 1e-09
+Precision: float
+Version: secuencial
+Error relativo suma: 3.917921427e-08
+Error relativo norma2: 2.572821908e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 5.089740362e-05
+Casillas distintas: 131791 de 1048576
+TolCampo=1e-09 TolFirma=1e-09
+Verificacion: FALLO
+
+### ./termo_sec comparar 1024 /tmp/refd1.bin double /tmp/ref1.bin float 0.001 1e-05
+Precision: float
+Version: secuencial
+Error relativo suma: 3.917921427e-08
+Error relativo norma2: 2.572821908e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 5.089740362e-05
+Casillas distintas: 131791 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:13  ./termo_sec 1000 300 0 1 /tmp/r.bin
+Precision: float
+Version: secuencial
+
+N=1000 Pasos=300 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.044005824 Suma=20814365.38552475 Norma2=21726.899918189974 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.044005824 s
+Campo guardado en /tmp/r.bin
+
+### 11:47:13  mpirun --oversubscribe --bind-to none -np 7 ./termo_mpi 1000 300 0 1 0 /tmp/c.bin
+Rep=1 Tiempo=0.026336569 Comm_media=0.019460576 Comm_max=0.021289190 Suma=20814365.38552475 Norma2=21726.899918189974 Maxabs=100
+RESULTADO P=7 Hilos=1 N=1000 Pasos=300 Modo=0 Solapa=0 Tmin=0.026336569 Comm=0.019460576 CommMax=0.021289190 Frac=0.7389 Suma=20814365.38552475 Norma2=21726.899918189974 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1000 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1000000
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:14  mpirun --oversubscribe --bind-to none -np 7 ./termo_mpi 1000 300 0 1 1 /tmp/c.bin
+Rep=1 Tiempo=0.049865346 Comm_media=0.041296535 Comm_max=0.044565595 Suma=20814365.38552475 Norma2=21726.899918189974 Maxabs=100
+RESULTADO P=7 Hilos=1 N=1000 Pasos=300 Modo=0 Solapa=1 Tmin=0.049865346 Comm=0.041296535 CommMax=0.044565595 Frac=0.8282 Suma=20814365.38552475 Norma2=21726.899918189974 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1000 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1000000
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:14  ./termo_sec 1000 300 1 1 /tmp/r.bin
+Precision: float
+Version: secuencial
+
+N=1000 Pasos=300 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=2.656384923 Suma=20716312.153272629 Norma2=21492.739037930885 Maxabs=100 Verificacion=OK
+Tiempo minimo: 2.656384923 s
+Campo guardado en /tmp/r.bin
+
+### 11:47:17  mpirun --oversubscribe --bind-to none -np 7 ./termo_mpi 1000 300 1 1 0 /tmp/c.bin
+Rep=1 Tiempo=0.796740976 Comm_media=0.245929289 Comm_max=0.283108489 Suma=20716312.153272629 Norma2=21492.739037930885 Maxabs=100
+RESULTADO P=7 Hilos=1 N=1000 Pasos=300 Modo=1 Solapa=0 Tmin=0.796740976 Comm=0.245929289 CommMax=0.283108489 Frac=0.3087 Suma=20716312.153272629 Norma2=21492.739037930885 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1000 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1000000
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:18  mpirun --oversubscribe --bind-to none -np 7 ./termo_mpi 1000 300 1 1 1 /tmp/c.bin
+Rep=1 Tiempo=0.663264175 Comm_media=0.141302455 Comm_max=0.153530463 Suma=20716312.153272629 Norma2=21492.739037930885 Maxabs=100
+RESULTADO P=7 Hilos=1 N=1000 Pasos=300 Modo=1 Solapa=1 Tmin=0.663264175 Comm=0.141302455 CommMax=0.153530463 Frac=0.2130 Suma=20716312.153272629 Norma2=21492.739037930885 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1000 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1000000
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:19  ./termo_sec 1001 300 0 1 /tmp/r.bin
+Precision: float
+Version: secuencial
+
+N=1001 Pasos=300 Modo=0 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.054684066 Suma=20855208.125818253 Norma2=21746.986605311584 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.054684066 s
+Campo guardado en /tmp/r.bin
+
+### 11:47:19  mpirun --oversubscribe --bind-to none -np 6 ./termo_mpi 1001 300 0 1 0 /tmp/c.bin
+Rep=1 Tiempo=0.019387025 Comm_media=0.011108257 Comm_max=0.012922698 Suma=20855208.125818253 Norma2=21746.986605311584 Maxabs=100
+RESULTADO P=6 Hilos=1 N=1001 Pasos=300 Modo=0 Solapa=0 Tmin=0.019387025 Comm=0.011108257 CommMax=0.012922698 Frac=0.5730 Suma=20855208.125818253 Norma2=21746.986605311584 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1001 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1002001
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:20  mpirun --oversubscribe --bind-to none -np 6 ./termo_mpi 1001 300 0 1 1 /tmp/c.bin
+Rep=1 Tiempo=0.007949224 Comm_media=0.001430846 Comm_max=0.001977570 Suma=20855208.125818253 Norma2=21746.986605311584 Maxabs=100
+RESULTADO P=6 Hilos=1 N=1001 Pasos=300 Modo=0 Solapa=1 Tmin=0.007949224 Comm=0.001430846 CommMax=0.001977570 Frac=0.1800 Suma=20855208.125818253 Norma2=21746.986605311584 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1001 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1002001
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:20  ./termo_sec 1001 300 1 1 /tmp/r.bin
+Precision: float
+Version: secuencial
+
+N=1001 Pasos=300 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=2.746715237 Suma=20757055.96913147 Norma2=21512.806667853918 Maxabs=100 Verificacion=OK
+Tiempo minimo: 2.746715237 s
+Campo guardado en /tmp/r.bin
+
+### 11:47:23  mpirun --oversubscribe --bind-to none -np 6 ./termo_mpi 1001 300 1 1 0 /tmp/c.bin
+Rep=1 Tiempo=0.561971789 Comm_media=0.046443313 Comm_max=0.052520912 Suma=20757055.96913147 Norma2=21512.806667853918 Maxabs=100
+RESULTADO P=6 Hilos=1 N=1001 Pasos=300 Modo=1 Solapa=0 Tmin=0.561971789 Comm=0.046443313 CommMax=0.052520912 Frac=0.0826 Suma=20757055.96913147 Norma2=21512.806667853918 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1001 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1002001
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:24  mpirun --oversubscribe --bind-to none -np 6 ./termo_mpi 1001 300 1 1 1 /tmp/c.bin
+Rep=1 Tiempo=0.542816329 Comm_media=0.017057106 Comm_max=0.020652896 Suma=20757055.96913147 Norma2=21512.806667853918 Maxabs=100
+RESULTADO P=6 Hilos=1 N=1001 Pasos=300 Modo=1 Solapa=1 Tmin=0.542816329 Comm=0.017057106 CommMax=0.020652896 Frac=0.0314 Suma=20757055.96913147 Norma2=21512.806667853918 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/c.bin
+
+### ./termo_sec comparar 1001 /tmp/r.bin float /tmp/c.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1002001
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 11:47:25 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.329257349 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.329257349 s
+
+### 11:47:26 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.326538160 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.326538160 s
+
+### 11:47:28 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.331799593 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.331799593 s
+
+### 11:47:29 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.339561097 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.339561097 s
+
+### 11:47:30 OMP_NUM_THREADS=8 ./termo_omp 1024 512 1 1
+Precision: float
+OpenMP. Resolucion reloj: 1e-09 s
+
+N=1024 Pasos=512 Modo=1 Hilos=8 Repeticiones=1
+Rep=1 Tiempo=1.337345629 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 1.337345629 s
+
+### 11:47:32  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0
+Rep=1 Tiempo=1.386075385 Comm_media=0.034802484 Comm_max=0.041760170 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.386075385 Comm=0.034802484 CommMax=0.041760170 Frac=0.0251 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+
+### 11:47:33  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0
+Rep=1 Tiempo=1.377456682 Comm_media=0.038917140 Comm_max=0.046846839 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.377456682 Comm=0.038917140 CommMax=0.046846839 Frac=0.0283 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+
+### 11:47:35  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0
+Rep=1 Tiempo=1.382029679 Comm_media=0.043545621 Comm_max=0.050448160 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.382029679 Comm=0.043545621 CommMax=0.050448160 Frac=0.0315 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+
+### 11:47:37  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0
+Rep=1 Tiempo=1.418352179 Comm_media=0.050555013 Comm_max=0.057768100 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.418352179 Comm=0.050555013 CommMax=0.057768100 Frac=0.0356 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+
+### 11:47:39  mpirun --oversubscribe --bind-to none -np 4 ./termo_mpi 1024 512 1 1 0
+Rep=1 Tiempo=1.388053869 Comm_media=0.032436925 Comm_max=0.037425012 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100
+RESULTADO P=4 Hilos=1 N=1024 Pasos=512 Modo=1 Solapa=0 Tmin=1.388053869 Comm=0.032436925 CommMax=0.037425012 Frac=0.0234 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Repetible=OK
+
+### 11:47:40  ./termo_cuda 1024 512 1 1 32 8
+Rep=1 Subida_ms=0.5376 Calculo_ms=9.5887 Bajada_ms=1.5953 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000538 Calculo=0.009589 Bajada=0.001595 Total=0.011722 FracTransf=0.1820 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+
+### 11:47:41  ./termo_cuda 1024 512 1 1 32 8
+Rep=1 Subida_ms=0.5089 Calculo_ms=9.5764 Bajada_ms=1.1095 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000509 Calculo=0.009576 Bajada=0.001109 Total=0.011195 FracTransf=0.1446 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+
+### 11:47:42  ./termo_cuda 1024 512 1 1 32 8
+Rep=1 Subida_ms=0.5601 Calculo_ms=9.5877 Bajada_ms=1.6971 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000560 Calculo=0.009588 Bajada=0.001697 Total=0.011845 FracTransf=0.1906 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+
+### 11:47:43  ./termo_cuda 1024 512 1 1 32 8
+Rep=1 Subida_ms=0.6318 Calculo_ms=10.8134 Bajada_ms=1.3004 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000632 Calculo=0.010813 Bajada=0.001300 Total=0.012746 FracTransf=0.1516 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+
+### 11:47:44  ./termo_cuda 1024 512 1 1 32 8
+Rep=1 Subida_ms=0.5190 Calculo_ms=9.6092 Bajada_ms=1.1771 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000519 Calculo=0.009609 Bajada=0.001177 Total=0.011305 FracTransf=0.1500 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK

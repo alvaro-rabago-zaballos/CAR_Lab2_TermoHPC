@@ -1,0 +1,5 @@
+modo,criterio,dif_max,er_suma,er_norma2,veredicto
+0,tolerancia Lab1,4.950328968e-05,4.467082596e-08,5.235027997e-08,FALLO
+0,tolerancia Lab2,4.950328968e-05,4.467082596e-08,5.235027997e-08,OK
+1,tolerancia Lab1,5.089740362e-05,3.917921427e-08,2.572821908e-08,FALLO
+1,tolerancia Lab2,5.089740362e-05,3.917921427e-08,2.572821908e-08,OK
