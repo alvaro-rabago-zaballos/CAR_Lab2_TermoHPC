@@ -1,0 +1,10 @@
+# salida de scripts/anomalia_1448.sh, 14/12/2026 12:06
+[always] madvise never
+N=1440 m0 normal   Tiempo minimo: 0.108026694 s
+N=1440 m0 heap     Tiempo minimo: 0.104938540 s
+N=1440 m1 normal   Tiempo minimo: 0.546450506 s
+N=1440 m1 heap     Tiempo minimo: 0.540523347 s
+N=1448 m0 normal   Tiempo minimo: 0.150192576 s
+N=1448 m0 heap     Tiempo minimo: 0.108896591 s
+N=1448 m1 normal   Tiempo minimo: 0.609493484 s
+N=1448 m1 heap     Tiempo minimo: 0.538152530 s

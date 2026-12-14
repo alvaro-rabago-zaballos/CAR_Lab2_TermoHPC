@@ -1,0 +1,36 @@
+
+### 12:06:35  ./techo calculo
+# TECHO DE CALCULO float: 64 cadenas FMA x 20000000 iteraciones por hilo, minimo de 5
+hilos,tiempo_s,techo_speedup,gflops
+1,0.035059,1.000,73.02
+2,0.034422,2.037,148.74
+4,0.033259,4.217,307.89
+6,0.033907,6.204,453.00
+8,0.051562,5.440,397.19
+10,0.055599,6.306,460.44
+12,0.056032,7.508,548.26
+16,0.076166,7.365,537.77
+20,0.084236,8.324,607.81
+24,0.101879,8.259,603.07
+# comprobacion (ignorar): 32960
+
+### 12:06:38  ./techo ancho
+# TECHO DE ANCHO DE BANDA: triad float, 3 vectores de 256 MB, 12 bytes por elemento (sin contar la lectura previa de a)
+hilos,tiempo_s,GBs
+1,0.028228,28.53
+2,0.022415,35.93
+4,0.015974,50.41
+6,0.014848,54.24
+8,0.015861,50.77
+10,0.017008,47.35
+12,0.017008,47.35
+16,0.017408,46.26
+# comprobacion (ignorar): 7
+
+### 12:06:39  ./techo_gpu
+# GPU: NVIDIA GeForce RTX 4060 Laptop GPU, 24 SM, 2010 MHz, bus 128 bits
+COPIA_ESCALAR GBs=237.13
+COPIA_FLOAT4 GBs=232.81
+ANCHO_GPU GBs=237.13
+CALCULO_GPU GFLOPs=12847.1
+PCIE subida_GBs=10.91 bajada_GBs=11.24

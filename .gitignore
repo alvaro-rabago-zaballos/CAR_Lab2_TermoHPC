@@ -12,3 +12,6 @@ techo
 techo_gpu
 *.exe
 __pycache__/
+termo_sec_vexp
+termo_cuda_nofma
+memoria/node_modules/

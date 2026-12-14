@@ -1,0 +1,6 @@
+medida,us_por_lanzamiento
+kernel_vacio,5.146
+jacobi_N64,9.561
+jacobi_N128,5.345
+jacobi_N256,5.812
+jacobi_N512,7.973

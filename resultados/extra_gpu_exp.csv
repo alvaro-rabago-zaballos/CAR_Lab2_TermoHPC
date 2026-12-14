@@ -1,0 +1,4 @@
+variante,dif_max,casillas_distintas,er_suma,calculo_4096_100p
+"__expf, FMA (por defecto)",3.814697266e-05,72091,1.928219461e-08,0.056234
+"expf, FMA",3.814697266e-05,73175,1.772387570e-08,0.056369
+"expf, sin FMA (-fmad=false)",3.814697266e-05,64550,3.194536351e-09,0.056306

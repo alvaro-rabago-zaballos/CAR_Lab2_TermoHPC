@@ -1,0 +1,12 @@
+punto,intensidad,gops
+"CPU OpenMP, modo 0",0.5000,19.929
+"GPU, modo 0",0.5000,120.169
+"CPU secuencial, modo 0",0.5000,10.663
+"CPU OpenMP, modo 1",4.3750,25.189
+"GPU, modo 1",4.3750,1047.924
+"CPU secuencial, modo 1",4.3750,3.948
+"CPU secuencial double, modo 0",0.2500,5.509
+techo_cpu_bw_GBs,,54.24
+techo_cpu_calc_GFLOPs,,607.81
+techo_gpu_bw_GBs,,237.13
+techo_gpu_calc_GFLOPs,,12847.10

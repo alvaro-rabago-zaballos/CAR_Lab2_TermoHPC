@@ -321,9 +321,34 @@ def reto():
     escribe("reto_hibrido", ["modo", "pasos", "procesos", "hilos", "tmin", "frac_comm"], filas)
 
 
+def extra():
+    """Dos comprobaciones para la honestidad de la comparacion (ej. 4 y 7)."""
+    N, T = 1024, 512
+    sec(N, T, 1, reps=1, archivo="/tmp/ref1.bin")
+    filas = []
+    for exe, nombre in (("./termo_cuda", "__expf, FMA (por defecto)"),
+                        ("./termo_cuda_precisa", "expf, FMA"),
+                        ("./termo_cuda_nofma", "expf, sin FMA (-fmad=false)")):
+        out, r = gpu(N, T, 1, reps=1, archivo="/tmp/g.bin", exe=exe)
+        c = comparar(N, "/tmp/ref1.bin", "/tmp/g.bin")
+        _, t = gpu(4096, 100, 1, exe=exe)
+        filas.append([nombre, c["Diferencia maxima"], c["Casillas distintas"].split()[0],
+                      c["Error relativo suma"], t["Calculo"]])
+    escribe("extra_gpu_exp", ["variante", "dif_max", "casillas_distintas", "er_suma",
+                              "calculo_4096_100p"], filas)
+    # CPU con la exponencial vectorizada de glibc (libmvec, -fno-math-errno).
+    filas = []
+    for exe in ("./termo_sec", "./termo_sec_vexp"):
+        ts = resumen(tiempos_rep(run([exe, "1024", "50", "1", str(REPS)])))[0]
+        run([exe, str(N), str(T), "1", "1", "/tmp/v.bin"])
+        c = comparar(N, "/tmp/ref1.bin", "/tmp/v.bin")
+        filas.append([exe, f"{ts:.6f}", c["Diferencia maxima"], c["Error relativo suma"]])
+    escribe("extra_cpu_vexp", ["version", "t_1024_50p_modo1", "dif_max", "er_suma"], filas)
+
+
 # Mejor numero de trabajadores (se fija tras el ejercicio 5).
-OMP_MEJOR = {0: 8, 1: 12}
-MPI_MEJOR = {0: 8, 1: 12}
+OMP_MEJOR = {0: 12, 1: 16}
+MPI_MEJOR = {0: 6, 1: 12}
 
 if __name__ == "__main__":
     for exp in sys.argv[1:]:

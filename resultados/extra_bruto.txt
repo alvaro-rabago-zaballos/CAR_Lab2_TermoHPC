@@ -1,0 +1,145 @@
+
+### 12:06:41  ./termo_sec 1024 512 1 1 /tmp/ref1.bin
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=4.756517114 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 4.756517114 s
+Campo guardado en /tmp/ref1.bin
+
+### 12:06:45  ./termo_cuda 1024 512 1 1 32 8 /tmp/g.bin
+Rep=1 Subida_ms=0.5304 Calculo_ms=9.5805 Bajada_ms=3.2491 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=__expf Subida=0.000530 Calculo=0.009581 Bajada=0.003249 Total=0.013360 FracTransf=0.2829 Suma=21914108.285190582 Norma2=22370.891524322982 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/g.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/g.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 1.928219461e-08
+Error relativo norma2: 2.988604121e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 3.814697266e-05
+Casillas distintas: 72091 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 12:06:46  ./termo_cuda 4096 100 1 5 32 8
+Rep=1 Subida_ms=7.5016 Calculo_ms=64.3635 Bajada_ms=30.2603 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100
+Rep=2 Subida_ms=7.3607 Calculo_ms=63.3549 Bajada_ms=7.3977 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100
+Rep=3 Subida_ms=7.7970 Calculo_ms=56.2074 Bajada_ms=7.4386 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100
+Rep=4 Subida_ms=7.6607 Calculo_ms=56.2166 Bajada_ms=7.2906 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100
+Rep=5 Subida_ms=7.6899 Calculo_ms=56.2340 Bajada_ms=6.8726 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100
+RESULTADO N=4096 Pasos=100 Modo=1 Bloque=32x8 Exp=__expf Subida=0.007690 Calculo=0.056234 Bajada=0.006873 Total=0.070796 FracTransf=0.2057 Suma=337327550.80096054 Norma2=82872.25698001073 Maxabs=100 Repetible=OK
+
+### 12:06:46  ./termo_cuda_precisa 1024 512 1 1 32 8 /tmp/g.bin
+Rep=1 Subida_ms=0.5097 Calculo_ms=8.8422 Bajada_ms=1.2213 Suma=21914108.319339752 Norma2=22370.891855563725 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=expf Subida=0.000510 Calculo=0.008842 Bajada=0.001221 Total=0.010573 FracTransf=0.1637 Suma=21914108.319339752 Norma2=22370.891855563725 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/g.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/g.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 1.772387570e-08
+Error relativo norma2: 1.507926732e-08
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 3.814697266e-05
+Casillas distintas: 73175 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 12:06:47  ./termo_cuda_precisa 4096 100 1 5 32 8
+Rep=1 Subida_ms=9.8488 Calculo_ms=56.3374 Bajada_ms=13.2082 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100
+Rep=2 Subida_ms=8.1846 Calculo_ms=56.3231 Bajada_ms=11.9066 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100
+Rep=3 Subida_ms=8.2682 Calculo_ms=56.3036 Bajada_ms=10.3234 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100
+Rep=4 Subida_ms=7.5287 Calculo_ms=56.3692 Bajada_ms=7.3326 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100
+Rep=5 Subida_ms=7.7255 Calculo_ms=56.3282 Bajada_ms=8.3273 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100
+RESULTADO N=4096 Pasos=100 Modo=1 Bloque=32x8 Exp=expf Subida=0.007529 Calculo=0.056369 Bajada=0.007333 Total=0.071230 FracTransf=0.2086 Suma=337327551.33928108 Norma2=82872.257343324585 Maxabs=100 Repetible=OK
+
+### 12:06:48  ./termo_cuda_nofma 1024 512 1 1 32 8 /tmp/g.bin
+Rep=1 Subida_ms=0.5816 Calculo_ms=9.2867 Bajada_ms=1.3821 Suma=21914108.777748108 Norma2=22370.892008481173 Maxabs=100
+RESULTADO N=1024 Pasos=512 Modo=1 Bloque=32x8 Exp=expf Subida=0.000582 Calculo=0.009287 Bajada=0.001382 Total=0.011250 FracTransf=0.1745 Suma=21914108.777748108 Norma2=22370.892008481173 Maxabs=100 Repetible=OK
+Campo guardado en /tmp/g.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/g.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 3.194536351e-09
+Error relativo norma2: 8.243713039e-09
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 3.814697266e-05
+Casillas distintas: 64550 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 12:06:48  ./termo_cuda_nofma 4096 100 1 5 32 8
+Rep=1 Subida_ms=8.1459 Calculo_ms=56.3323 Bajada_ms=14.6442 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100
+Rep=2 Subida_ms=7.1525 Calculo_ms=56.3057 Bajada_ms=8.2190 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100
+Rep=3 Subida_ms=6.8055 Calculo_ms=56.3599 Bajada_ms=8.9089 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100
+Rep=4 Subida_ms=8.3722 Calculo_ms=56.3415 Bajada_ms=8.0189 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100
+Rep=5 Subida_ms=7.5682 Calculo_ms=56.3302 Bajada_ms=8.4521 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100
+RESULTADO N=4096 Pasos=100 Modo=1 Bloque=32x8 Exp=expf Subida=0.007153 Calculo=0.056306 Bajada=0.008219 Total=0.071677 FracTransf=0.2145 Suma=337327551.07796478 Norma2=82872.257086372003 Maxabs=100 Repetible=OK
+
+### 12:06:49  ./termo_sec 1024 50 1 5
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=50 Modo=1 Hilos=1 Repeticiones=5
+Rep=1 Tiempo=0.461151474 Suma=21299156.870323181 Norma2=21183.372084117247 Maxabs=100 Verificacion=OK
+Rep=2 Tiempo=0.478419464 Suma=21299156.870323181 Norma2=21183.372084117247 Maxabs=100 Verificacion=OK
+Rep=3 Tiempo=0.460849179 Suma=21299156.870323181 Norma2=21183.372084117247 Maxabs=100 Verificacion=OK
+Rep=4 Tiempo=0.469948324 Suma=21299156.870323181 Norma2=21183.372084117247 Maxabs=100 Verificacion=OK
+Rep=5 Tiempo=0.468552236 Suma=21299156.870323181 Norma2=21183.372084117247 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.460849179 s
+
+### 12:06:51  ./termo_sec 1024 512 1 1 /tmp/v.bin
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=4.718741416 Suma=21914108.707742691 Norma2=22370.892192900388 Maxabs=100 Verificacion=OK
+Tiempo minimo: 4.718741416 s
+Campo guardado en /tmp/v.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/v.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 0.000000000e+00
+Error relativo norma2: 0.000000000e+00
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 0.000000000e+00
+Casillas distintas: 0 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK
+
+### 12:06:56  ./termo_sec_vexp 1024 50 1 5
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=50 Modo=1 Hilos=1 Repeticiones=5
+Rep=1 Tiempo=0.071706638 Suma=21299078.769861221 Norma2=21183.298129049828 Maxabs=100 Verificacion=OK
+Rep=2 Tiempo=0.071523614 Suma=21299078.769861221 Norma2=21183.298129049828 Maxabs=100 Verificacion=OK
+Rep=3 Tiempo=0.070525517 Suma=21299078.769861221 Norma2=21183.298129049828 Maxabs=100 Verificacion=OK
+Rep=4 Tiempo=0.071491703 Suma=21299078.769861221 Norma2=21183.298129049828 Maxabs=100 Verificacion=OK
+Rep=5 Tiempo=0.071620010 Suma=21299078.769861221 Norma2=21183.298129049828 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.070525517 s
+
+### 12:06:56  ./termo_sec_vexp 1024 512 1 1 /tmp/v.bin
+Precision: float
+Version: secuencial
+
+N=1024 Pasos=512 Modo=1 Hilos=1 Repeticiones=1
+Rep=1 Tiempo=0.740746381 Suma=21914026.183662415 Norma2=22370.812876877793 Maxabs=100 Verificacion=OK
+Tiempo minimo: 0.740746381 s
+Campo guardado en /tmp/v.bin
+
+### ./termo_sec comparar 1024 /tmp/ref1.bin float /tmp/v.bin float
+Precision: float
+Version: secuencial
+Error relativo suma: 3.765796792e-06
+Error relativo norma2: 3.545507582e-06
+Error relativo maxabs: 0.000000000e+00
+Diferencia maxima: 2.059936523e-04
+Casillas distintas: 1044444 de 1048576
+TolCampo=0.001 TolFirma=1e-05
+Verificacion: OK

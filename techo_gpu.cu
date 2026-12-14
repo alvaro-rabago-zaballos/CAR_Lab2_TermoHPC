@@ -25,6 +25,15 @@ __global__ void copia(float *__restrict__ b, const float *__restrict__ a, size_t
     }
 }
 
+// La misma copia con accesos de 16 bytes por hebra (menos instrucciones
+// de memoria por byte): se queda la mejor de las dos.
+__global__ void copia4(float4 *__restrict__ b, const float4 *__restrict__ a, size_t n4) {
+    size_t i = (size_t)blockIdx.x * blockDim.x + threadIdx.x;
+    if (i < n4) {
+        b[i] = a[i];
+    }
+}
+
 __global__ void fma_reg(float *out, int iter, float a, float b) {
     float x0 = threadIdx.x, x1 = x0 + 1, x2 = x0 + 2, x3 = x0 + 3;
     float x4 = x0 + 4, x5 = x0 + 5, x6 = x0 + 6, x7 = x0 + 7;
@@ -57,14 +66,31 @@ int main(void) {
     CK(cudaMalloc(&a, n * 4));
     CK(cudaMalloc(&b, n * 4));
     CK(cudaMemset(a, 0, n * 4));
+    // Calentamiento de ~0,5 s: desde el reposo la GPU tarda en subir los
+    // relojes de la memoria, y una copia de 5 ms mediria el estado frio.
+    for (int r = 0; r < 100; r++) {
+        copia<<<(n + 255) / 256, 256>>>(b, a, n);
+    }
+    CK(cudaDeviceSynchronize());
     float mejor = 1e30f;
-    for (int r = 0; r < 6; r++) {
+    for (int r = 0; r < 20; r++) {
         CK(cudaEventRecord(e0));
         copia<<<(n + 255) / 256, 256>>>(b, a, n);
         CK(cudaEventRecord(e1));
         float ms = medir(e0, e1);
         if (r > 0 && ms < mejor) mejor = ms;
     }
+    float mejor4 = 1e30f;
+    for (int r = 0; r < 20; r++) {
+        CK(cudaEventRecord(e0));
+        copia4<<<(n / 4 + 255) / 256, 256>>>((float4 *)b, (const float4 *)a, n / 4);
+        CK(cudaEventRecord(e1));
+        float ms = medir(e0, e1);
+        if (r > 0 && ms < mejor4) mejor4 = ms;
+    }
+    printf("COPIA_ESCALAR GBs=%.2f\n", 8.0 * n / (mejor / 1e3) / 1e9);
+    printf("COPIA_FLOAT4 GBs=%.2f\n", 8.0 * n / (mejor4 / 1e3) / 1e9);
+    if (mejor4 < mejor) mejor = mejor4;
     printf("ANCHO_GPU GBs=%.2f\n", 8.0 * n / (mejor / 1e3) / 1e9);
 
     int bloques = prop.multiProcessorCount * 16, hebras = 256, iter = 100000;
