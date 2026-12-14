@@ -1,0 +1,14 @@
+*.bin
+termo_sec
+termo_sec_d
+termo_omp
+termo_mpi
+termo_mpi_d
+termo_hib
+termo_cuda
+termo_cuda_precisa
+termo_cuda_d
+techo
+techo_gpu
+*.exe
+__pycache__/
